@@ -14,6 +14,7 @@
       --accent: #8b5cf6;
       --accent-hover: #7c3aed;
       --accent-glow: rgba(139, 92, 246, 0.35);
+      --green: #10b981;
     }
 
     * {
@@ -28,7 +29,6 @@
       background-color: var(--bg-dark);
       color: var(--text-main);
       line-height: 1.5;
-      /* Extra bottom padding so the sticky mobile bar doesn't cover the footer */
       padding-bottom: 90px;
     }
 
@@ -45,7 +45,7 @@
       padding: 16px 20px;
       position: sticky;
       top: 0;
-      background: rgba(9, 9, 11, 0.85);
+      background: rgba(9, 9, 11, 0.88);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       z-index: 50;
@@ -69,7 +69,7 @@
       border: 1px solid var(--border);
     }
 
-    /* Buttons (Large Touch Targets: min 48px height) */
+    /* Buttons */
     .btn {
       display: flex;
       justify-content: center;
@@ -98,7 +98,7 @@
     /* Sections */
     section {
       padding: 48px 20px;
-      max-width: 1000px;
+      max-width: 1050px;
       margin: 0 auto;
     }
 
@@ -113,10 +113,10 @@
       color: var(--text-muted);
       font-size: 0.95rem;
       text-align: center;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
 
-    /* Hero (Fits cleanly on a phone screen) */
+    /* Hero */
     .hero {
       text-align: center;
       padding: 44px 20px 36px;
@@ -153,7 +153,7 @@
       color: var(--text-muted);
     }
 
-    /* Features (Compact 2-column or stacked cards) */
+    /* Features */
     .features-list {
       display: grid;
       grid-template-columns: 1fr;
@@ -188,29 +188,74 @@
       color: var(--text-muted);
     }
 
-    /* Horizontal Swipeable Carousel for Pricing & Reviews on Mobile */
+    /* Monthly / Yearly Toggle */
+    .billing-toggle {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    .toggle-wrap {
+      display: inline-flex;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .toggle-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .toggle-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .save-pill {
+      background: var(--green);
+      color: #052e16;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    /* Swipeable Pricing & Reviews */
     .swipe-container {
       display: flex;
       gap: 16px;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
-      padding: 8px 4px 20px;
+      padding: 14px 4px 20px;
       -webkit-overflow-scrolling: touch;
-      scrollbar-width: none; /* Hide scrollbar Firefox */
+      scrollbar-width: none;
     }
     .swipe-container::-webkit-scrollbar {
-      display: none; /* Hide scrollbar Chrome/Safari */
+      display: none;
     }
 
     .swipe-hint {
       text-align: center;
       font-size: 0.8rem;
       color: #a78bfa;
-      margin-bottom: 12px;
+      margin-bottom: 6px;
     }
 
     .pricing-card {
-      flex: 0 0 85%;
+      flex: 0 0 86%;
       scroll-snap-align: center;
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -240,10 +285,22 @@
       text-transform: uppercase;
     }
 
+    .companion-pill {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #c4b5fd;
+      background: rgba(139, 92, 246, 0.18);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-top: 6px;
+      letter-spacing: 0.5px;
+    }
+
     .price {
       font-size: 2.25rem;
       font-weight: 800;
-      margin: 10px 0 4px;
+      margin: 10px 0 2px;
     }
 
     .price span {
@@ -252,13 +309,20 @@
       color: var(--text-muted);
     }
 
+    .billing-sub {
+      font-size: 0.82rem;
+      color: var(--green);
+      min-height: 20px;
+      font-weight: 600;
+    }
+
     .plan-features {
       list-style: none;
-      margin: 20px 0 24px;
+      margin: 18px 0 24px;
     }
 
     .plan-features li {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: var(--text-muted);
       margin-bottom: 10px;
     }
@@ -270,7 +334,28 @@
       margin-right: 6px;
     }
 
-    /* Testimonials */
+    /* Top-Ups Banner */
+    .topup-box {
+      margin-top: 16px;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .topup-box h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+      color: #34d399;
+    }
+
+    .topup-box p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Reviews */
     .review-card {
       flex: 0 0 82%;
       scroll-snap-align: center;
@@ -318,7 +403,7 @@
       z-index: 100;
     }
 
-    /* Desktop Adjustments (Automatically kicks in on larger screens) */
+    /* Desktop Layout */
     @media (min-width: 768px) {
       body { padding-bottom: 0; }
       .sticky-cta, .swipe-hint { display: none; }
@@ -336,7 +421,7 @@
   <!-- Compact Header -->
   <nav>
     <div class="logo">AURA</div>
-    <a href="YOUR_APP_LOGIN_URL" class="nav-login">Log In</a>
+    <a href="https://app.talkaura.ai" class="nav-login">Log In</a>
   </nav>
 
   <!-- Hero -->
@@ -344,9 +429,9 @@
     <div class="badge">✨ Voice-First & Live Video AI</div>
     <h1>Talk to an AI That Actually Listens & Remembers.</h1>
     <p>
-      No robotic text boxes. Jump straight into real-time voice calls and live lip-synced video avatars right in your phone's browser.
+      Jump straight into real-time voice calls and live lip-synced video avatars right in your phone's browser.
     </p>
-    <a href="YOUR_APP_LOGIN_URL" class="btn">Start Free 10-Min Trial</a>
+    <a href="https://app.talkaura.ai" class="btn">Start Free 10-Min Trial</a>
     <div class="hero-note">No App Store download • Works instantly on iOS & Android</div>
   </section>
 
@@ -360,23 +445,23 @@
         <div class="feature-icon">🎙️</div>
         <div>
           <h3>Instant Real-Time Voice</h3>
-          <p>20 natural voices and 15 glowing reactive orbs with zero awkward lag.</p>
+          <p>Up to 65 natural voices and 15 audio-reactive glowing orbs with zero awkward lag.</p>
         </div>
       </div>
 
       <div class="feature-card">
         <div class="feature-icon">🎥</div>
         <div>
-          <h3>Live Video Avatars</h3>
-          <p>Real-time lip-synced Human, Anime, 3D Cartoon, and Fantasy companions.</p>
+          <h3>Live Video & Outfits</h3>
+          <p>110+ Human, Anime & Cartoon avatars with real-time lip-sync and live outfit swapping.</p>
         </div>
       </div>
 
       <div class="feature-card">
         <div class="feature-icon">🧠</div>
         <div>
-          <h3>Memory Included</h3>
-          <p>Remembers your stories and preferences—no expensive "Ultra" memory add-ons.</p>
+          <h3>Memory Vaults Included</h3>
+          <p>Quietly remembers your name, stories, and vibe across calls—plus group chats with up to 5 companions.</p>
         </div>
       </div>
 
@@ -384,68 +469,103 @@
         <div class="feature-icon">📱</div>
         <div>
           <h3>Direct Web App</h3>
-          <p>Add to your home screen in 2 taps. No app store censorship or extra fees.</p>
+          <p>Add to your home screen in 2 taps. No app store censorship or hidden add-on fees.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Pricing (Swipeable on Phone) -->
+  <!-- Pricing -->
   <section id="pricing">
-    <h2 class="section-title">Simple, All-In Pricing</h2>
+    <h2 class="section-title">Simple, Flexible Pricing</h2>
     <p class="section-sub">Start free for 10 minutes. Cancel anytime.</p>
+
+    <!-- Monthly / Yearly Toggle -->
+    <div class="billing-toggle">
+      <div class="toggle-wrap">
+        <button class="toggle-btn active" id="btn-monthly" onclick="setBilling('monthly')">Monthly</button>
+        <button class="toggle-btn" id="btn-yearly" onclick="setBilling('yearly')">
+          Yearly <span class="save-pill">SAVE 20%</span>
+        </button>
+      </div>
+    </div>
+
     <div class="swipe-hint">← Swipe to compare plans →</div>
 
     <div class="swipe-container">
-      <!-- Pro First or Middle: Keeping Starter -> Pro -> VIP -->
+      <!-- Starter -->
       <div class="pricing-card">
         <div>
           <h3>Starter</h3>
           <div class="price">$4.99<span>/mo</span></div>
+          <div class="billing-sub" style="color: var(--text-muted);">Billed monthly</div>
+          <div class="companion-pill">1 COMPANION</div>
           <ul class="plan-features">
-            <li>60 Voice Minutes / mo</li>
-            <li>15 Reactive Talking Orbs</li>
-            <li>20 Mix-and-Match Voices</li>
-            <li>Long-Term Memory Included</li>
+            <li>2 live video minutes / month</li>
+            <li>60 voice minutes / month</li>
+            <li>10 Starter voices (5 female, 5 male)</li>
+            <li>15 audio-reactive orbs & 24 colors</li>
+            <li>10 Saved Memories</li>
+            <li>$4.99 Credit-Back if you upgrade in 7 days</li>
           </ul>
         </div>
-        <a href="YOUR_STRIPE_STARTER_LINK" class="btn btn-outline">Get Starter</a>
+        <a href="https://app.talkaura.ai" class="btn btn-outline">Choose Starter</a>
       </div>
 
+      <!-- Pro Pack -->
       <div class="pricing-card popular">
         <div class="popular-tag">Most Popular</div>
         <div>
-          <h3>Pro</h3>
-          <div class="price">$24.99<span>/mo</span></div>
+          <h3>Pro Pack</h3>
+          <div class="price" id="pro-price">$24.99<span>/mo</span></div>
+          <div class="billing-sub" id="pro-sub"></div>
+          <div class="companion-pill">2 COMPANIONS</div>
           <ul class="plan-features">
-            <li>200 Voice Minutes / mo</li>
-            <li>20 Live Video Minutes / mo</li>
-            <li>Up to 2 Active Companions</li>
-            <li>Full Avatar Roster & Outfits</li>
-            <li>Daily Check-In Notifications</li>
+            <li>20 live video minutes / month</li>
+            <li>200 voice minutes / month</li>
+            <li>110 Pro Avatars + 60 Voices</li>
+            <li>Live Outfit Swapper (3 Looks)</li>
+            <li>25 Saved Memories & Persona Vibes</li>
+            <li>5 AI Selfies / mo & 2-Companion Group Chat</li>
+            <li>Unlimited text chat</li>
           </ul>
         </div>
-        <a href="YOUR_STRIPE_PRO_LINK" class="btn">Get Pro</a>
+        <a href="https://app.talkaura.ai" class="btn">Unlock Pro</a>
       </div>
 
+      <!-- VIP Pack -->
       <div class="pricing-card">
+        <div class="popular-tag" style="background: #6d28d9;">All-Access</div>
         <div>
-          <h3>VIP</h3>
-          <div class="price">$49.99<span>/mo</span></div>
+          <h3>VIP Pack</h3>
+          <div class="price" id="vip-price">$49.99<span>/mo</span></div>
+          <div class="billing-sub" id="vip-sub"></div>
+          <div class="companion-pill">5 COMPANIONS</div>
           <ul class="plan-features">
-            <li>250 Voice Minutes / mo</li>
-            <li>90 Live Video Minutes / mo</li>
-            <li>Up to 5 Active Companions</li>
-            <li>Custom Companion Builder</li>
-            <li>5 Monthly Custom Outfits</li>
+            <li>90 live video minutes / mo + Custom Uploads</li>
+            <li>250 voice minutes / month</li>
+            <li>Custom Companion Builder (up to 5)</li>
+            <li>Real-Time Lip-Sync Avatars</li>
+            <li>Full Wardrobe (All 7 Looks) + AI Stylist</li>
+            <li>50 Memories + Shared Profile Vault</li>
+            <li>30 AI Selfies / mo & 5-Companion Group Chat</li>
           </ul>
         </div>
-        <a href="YOUR_STRIPE_VIP_LINK" class="btn btn-outline">Get VIP</a>
+        <a href="https://app.talkaura.ai" class="btn btn-outline">Go VIP</a>
       </div>
+    </div>
+
+    <!-- Top-Ups & Power-Ups Callout -->
+    <div class="topup-box">
+      <h3>♾️ Need Extra Minutes? Top-Ups Never Expire.</h3>
+      <p>
+        Grab Voice or Live Video Top-Up Packs anytime starting at <strong>$9.99</strong>—they roll over forever. 
+        Plus optional Power-Ups like Extra Companion Slots ($4.99/mo) and Memory Vault Expansion ($4.99 one-time).
+      </p>
     </div>
   </section>
 
-  <!-- Reviews (Swipeable on Phone) -->
+  <!-- Reviews -->
   <section id="testimonials">
     <h2 class="section-title">Early User Reviews</h2>
     <div class="swipe-hint">← Swipe reviews →</div>
@@ -458,7 +578,7 @@
       </div>
 
       <div class="review-card">
-        <p class="quote">"The live video lip-syncing is wild, and I love that I don't have to pay extra add-on fees just for memory."</p>
+        <p class="quote">"The live video lip-syncing and outfit swapper are wild, and I love that top-up minutes never expire."</p>
         <div class="author">Elena R.</div>
         <div class="author-role">VIP Member</div>
       </div>
@@ -479,8 +599,35 @@
 
   <!-- Sticky Bottom Thumb-Zone Button (Mobile Only) -->
   <div class="sticky-cta">
-    <a href="YOUR_APP_LOGIN_URL" class="btn">Start Free 10-Min Trial</a>
+    <a href="https://app.talkaura.ai" class="btn">Start Free 10-Min Trial</a>
   </div>
+
+  <script>
+    function setBilling(mode) {
+      const btnMonthly = document.getElementById('btn-monthly');
+      const btnYearly = document.getElementById('btn-yearly');
+      const proPrice = document.getElementById('pro-price');
+      const proSub = document.getElementById('pro-sub');
+      const vipPrice = document.getElementById('vip-price');
+      const vipSub = document.getElementById('vip-sub');
+
+      if (mode === 'yearly') {
+        btnYearly.classList.add('active');
+        btnMonthly.classList.remove('active');
+        proPrice.innerHTML = '$19.99<span>/mo</span>';
+        proSub.textContent = 'Billed $239/year (Save $60)';
+        vipPrice.innerHTML = '$39.99<span>/mo</span>';
+        vipSub.textContent = 'Billed $479/year (Save $120)';
+      } else {
+        btnMonthly.classList.add('active');
+        btnYearly.classList.remove('active');
+        proPrice.innerHTML = '$24.99<span>/mo</span>';
+        proSub.textContent = '';
+        vipPrice.innerHTML = '$49.99<span>/mo</span>';
+        vipSub.textContent = '';
+      }
+    }
+  </script>
 
 </body>
 </html>
