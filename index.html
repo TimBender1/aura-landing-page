@@ -6,15 +6,20 @@
   <title>AURA — Real-Time Voice & Video AI Companions</title>
   <style>
     :root {
-      --bg-dark: #09090b;
-      --bg-card: #18181b;
-      --border: #27272a;
-      --text-main: #f4f4f5;
-      --text-muted: #a1a1aa;
-      --accent: #8b5cf6;
-      --accent-hover: #7c3aed;
-      --accent-glow: rgba(139, 92, 246, 0.35);
-      --green: #10b981;
+      --bg-black: #04070d;
+      --bg-card: #0a101d;
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --cyan: #06b6d4;
+      --indigo: #4f46e5;
+      --purple: #7c3aed;
+      --magenta: #db2777;
+      --emerald: #10b981;
+      --gold: #f59e0b;
+      --grad-pro: linear-gradient(90deg, #06b6d4 0%, #4f46e5 100%);
+      --grad-vip: linear-gradient(90deg, #4f46e5 0%, #db2777 100%);
+      --grad-green: linear-gradient(90deg, #10b981 0%, #059669 100%);
     }
 
     * {
@@ -26,10 +31,10 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg-dark);
+      background-color: var(--bg-black);
       color: var(--text-main);
       line-height: 1.5;
-      padding-bottom: 90px;
+      padding-bottom: 92px;
     }
 
     a {
@@ -37,7 +42,7 @@
       color: inherit;
     }
 
-    /* Compact Mobile Header */
+    /* Sticky Header */
     nav {
       display: flex;
       justify-content: space-between;
@@ -45,17 +50,17 @@
       padding: 16px 20px;
       position: sticky;
       top: 0;
-      background: rgba(9, 9, 11, 0.88);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+      background: rgba(4, 7, 13, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
       z-index: 50;
     }
 
     .logo {
-      font-size: 1.35rem;
-      font-weight: 800;
-      letter-spacing: 2px;
-      background: linear-gradient(90deg, #c084fc, #818cf8);
+      font-size: 1.4rem;
+      font-weight: 900;
+      letter-spacing: 2.5px;
+      background: linear-gradient(90deg, #22d3ee, #818cf8, #f472b6);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -63,10 +68,11 @@
     .nav-login {
       font-size: 0.9rem;
       font-weight: 600;
-      padding: 8px 16px;
+      padding: 8px 18px;
       border-radius: 999px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
+      background: #111b2e;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: #e2e8f0;
     }
 
     /* Buttons */
@@ -75,30 +81,38 @@
       justify-content: center;
       align-items: center;
       width: 100%;
-      min-height: 52px;
-      background-color: var(--accent);
-      color: #ffffff;
-      font-size: 1.05rem;
+      min-height: 50px;
+      font-size: 0.98rem;
       font-weight: 700;
       border-radius: 14px;
-      box-shadow: 0 4px 20px var(--accent-glow);
-      transition: transform 0.15s ease, background-color 0.15s ease;
+      color: #ffffff;
+      transition: transform 0.15s ease, opacity 0.15s ease;
     }
 
     .btn:active {
       transform: scale(0.98);
     }
 
-    .btn-outline {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border);
-      box-shadow: none;
+    .btn-starter {
+      background: #131f38;
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      color: #e2e8f0;
+    }
+
+    .btn-pro {
+      background: var(--grad-pro);
+      box-shadow: 0 4px 22px rgba(6, 182, 212, 0.3);
+    }
+
+    .btn-vip {
+      background: var(--grad-vip);
+      box-shadow: 0 4px 22px rgba(219, 39, 119, 0.3);
     }
 
     /* Sections */
     section {
-      padding: 48px 20px;
-      max-width: 1050px;
+      padding: 44px 18px;
+      max-width: 1120px;
       margin: 0 auto;
     }
 
@@ -119,18 +133,19 @@
     /* Hero */
     .hero {
       text-align: center;
-      padding: 44px 20px 36px;
+      padding: 48px 20px 36px;
+      background: radial-gradient(circle at top center, rgba(6, 182, 212, 0.12), transparent 60%);
     }
 
     .badge {
       display: inline-block;
-      background: rgba(139, 92, 246, 0.15);
-      color: #c4b5fd;
-      border: 1px solid rgba(139, 92, 246, 0.35);
+      background: rgba(6, 182, 212, 0.12);
+      color: #67e8f9;
+      border: 1px solid rgba(6, 182, 212, 0.35);
       padding: 6px 14px;
       border-radius: 999px;
       font-size: 0.8rem;
-      font-weight: 600;
+      font-weight: 700;
       margin-bottom: 18px;
     }
 
@@ -142,7 +157,7 @@
     }
 
     .hero p {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       color: var(--text-muted);
       margin-bottom: 28px;
     }
@@ -162,7 +177,7 @@
 
     .feature-card {
       background: var(--bg-card);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-subtle);
       border-radius: 16px;
       padding: 20px;
       display: flex;
@@ -171,8 +186,9 @@
     }
 
     .feature-icon {
-      font-size: 1.6rem;
-      background: rgba(139, 92, 246, 0.12);
+      font-size: 1.5rem;
+      background: rgba(6, 182, 212, 0.1);
+      border: 1px solid rgba(6, 182, 212, 0.2);
       padding: 10px;
       border-radius: 12px;
       line-height: 1;
@@ -197,8 +213,8 @@
 
     .toggle-wrap {
       display: inline-flex;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
+      background: #0d1322;
+      border: 1px solid var(--border-subtle);
       border-radius: 999px;
       padding: 4px;
       gap: 4px;
@@ -210,36 +226,48 @@
       color: var(--text-muted);
       font-size: 0.9rem;
       font-weight: 700;
-      padding: 10px 18px;
+      padding: 10px 20px;
       border-radius: 999px;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       transition: all 0.2s ease;
     }
 
-    .toggle-btn.active {
-      background: var(--accent);
+    .toggle-btn.active-monthly {
+      background: var(--grad-pro);
+      color: #ffffff;
+    }
+
+    .toggle-btn.active-yearly {
+      background: var(--grad-green);
       color: #ffffff;
     }
 
     .save-pill {
-      background: var(--green);
-      color: #052e16;
-      font-size: 0.7rem;
+      background: rgba(16, 185, 129, 0.22);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      font-size: 0.68rem;
       font-weight: 800;
       padding: 2px 7px;
       border-radius: 999px;
     }
 
-    /* Swipeable Pricing & Reviews */
+    .toggle-btn.active-yearly .save-pill {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    /* Swipeable Pricing Container */
     .swipe-container {
       display: flex;
       gap: 16px;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
-      padding: 14px 4px 20px;
+      padding: 10px 4px 20px;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
     }
@@ -250,156 +278,294 @@
     .swipe-hint {
       text-align: center;
       font-size: 0.8rem;
-      color: #a78bfa;
-      margin-bottom: 6px;
+      color: #38bdf8;
+      margin-bottom: 8px;
     }
 
+    /* Pricing Cards */
     .pricing-card {
-      flex: 0 0 86%;
+      flex: 0 0 88%;
       scroll-snap-align: center;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 24px;
+      border-radius: 22px;
+      padding: 24px 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       position: relative;
     }
 
-    .pricing-card.popular {
-      border-color: var(--accent);
-      box-shadow: 0 0 24px var(--accent-glow);
+    .card-starter {
+      background: linear-gradient(180deg, #0b111e 0%, #070b14 100%);
+      border: 1px solid rgba(148, 163, 184, 0.2);
     }
 
-    .popular-tag {
-      position: absolute;
-      top: -11px;
-      right: 20px;
-      background: var(--accent);
-      color: #fff;
+    .card-pro {
+      background: linear-gradient(180deg, #091d2b 0%, #0c1229 100%);
+      border: 1.5px solid rgba(6, 182, 212, 0.6);
+      box-shadow: 0 0 28px rgba(6, 182, 212, 0.14);
+    }
+
+    .card-vip {
+      background: linear-gradient(180deg, #16102b 0%, #170b24 100%);
+      border: 1.5px solid rgba(168, 85, 247, 0.55);
+      box-shadow: 0 0 28px rgba(168, 85, 247, 0.15);
+    }
+
+    .tier-badge {
+      display: inline-block;
       font-size: 0.7rem;
-      font-weight: 700;
-      padding: 4px 10px;
+      font-weight: 800;
+      padding: 4px 11px;
       border-radius: 999px;
       text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
     }
 
-    .companion-pill {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: #c4b5fd;
-      background: rgba(139, 92, 246, 0.18);
-      padding: 4px 10px;
-      border-radius: 6px;
-      margin-top: 6px;
-      letter-spacing: 0.5px;
+    .badge-pro {
+      background: linear-gradient(90deg, #06b6d4, #3b82f6);
+      color: #ffffff;
+    }
+
+    .badge-vip {
+      background: linear-gradient(90deg, #6366f1, #a855f7);
+      color: #ffffff;
+    }
+
+    .tier-name {
+      font-size: 1.25rem;
+      font-weight: 800;
     }
 
     .price {
-      font-size: 2.25rem;
+      font-size: 2.35rem;
       font-weight: 800;
-      margin: 10px 0 2px;
+      margin: 6px 0 2px;
     }
 
     .price span {
       font-size: 0.95rem;
-      font-weight: 400;
+      font-weight: 500;
       color: var(--text-muted);
     }
 
     .billing-sub {
       font-size: 0.82rem;
-      color: var(--green);
+      color: #34d399;
       min-height: 20px;
       font-weight: 600;
     }
 
+    .companion-pill {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: #c4b5fd;
+      background: rgba(99, 102, 241, 0.24);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin: 10px 0 16px;
+      letter-spacing: 0.5px;
+    }
+
+    /* Value Highlight Box inside Pro & VIP */
+    .video-highlight {
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 16px;
+    }
+
+    .video-highlight-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      margin-bottom: 6px;
+    }
+
+    .value-pill {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    /* Feature Lists */
     .plan-features {
       list-style: none;
-      margin: 18px 0 24px;
+      margin-bottom: 20px;
     }
 
     .plan-features li {
-      font-size: 0.9rem;
-      color: var(--text-muted);
+      font-size: 0.88rem;
+      color: #cbd5e1;
       margin-bottom: 10px;
+      padding-left: 20px;
+      position: relative;
     }
 
     .plan-features li::before {
-      content: "✓ ";
-      color: #a78bfa;
-      font-weight: bold;
-      margin-right: 6px;
+      content: "✓";
+      color: #60a5fa;
+      font-weight: 800;
+      position: absolute;
+      left: 0;
     }
 
-    /* Top-Ups Banner */
-    .topup-box {
-      margin-top: 16px;
-      background: rgba(16, 185, 129, 0.08);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      border-radius: 16px;
-      padding: 20px;
-      text-align: center;
+    /* Gold Star Boxes inside VIP */
+    .vip-perk-box {
+      background: rgba(245, 158, 11, 0.07);
+      border: 1px solid rgba(245, 158, 11, 0.32);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+      font-size: 0.84rem;
+      color: #cbd5e1;
     }
 
-    .topup-box h3 {
-      font-size: 1.05rem;
-      margin-bottom: 6px;
-      color: #34d399;
+    .vip-perk-box strong {
+      color: #fbbf24;
     }
 
-    .topup-box p {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
-
-    /* Reviews */
-    .review-card {
-      flex: 0 0 82%;
-      scroll-snap-align: center;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px;
-    }
-
-    .quote {
-      font-size: 0.95rem;
-      font-style: italic;
-      margin-bottom: 14px;
-    }
-
-    .author {
-      font-weight: 700;
-      font-size: 0.9rem;
-    }
-
-    .author-role {
+    /* Starter Credit-Back Box */
+    .credit-back-box {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 12px;
+      padding: 12px;
       font-size: 0.8rem;
+      color: #bae6fd;
+      margin-bottom: 16px;
+    }
+
+    /* Trust Strip */
+    .trust-strip {
+      text-align: center;
+      font-size: 0.82rem;
       color: var(--text-muted);
+      margin: 8px 0 36px;
+    }
+
+    /* Emerald Top-Up Minute Packs Container */
+    .topups-section {
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.08) 0%, rgba(6, 78, 59, 0.08) 100%);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 22px;
+      padding: 24px 18px;
+      margin-bottom: 24px;
+    }
+
+    .topups-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .never-expire-pill {
+      background: linear-gradient(90deg, #0d9488, #10b981);
+      color: #ecfdf5;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+    }
+
+    .topups-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .topup-card {
+      background: rgba(10, 16, 29, 0.85);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .topup-card.best-val {
+      border-color: rgba(6, 182, 212, 0.55);
+    }
+
+    .topup-meta {
+      font-size: 0.78rem;
+      color: #34d399;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    /* Purple Power-Up Add-Ons Container */
+    .powerups-section {
+      background: linear-gradient(180deg, rgba(124, 58, 237, 0.12) 0%, rgba(59, 7, 100, 0.12) 100%);
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      border-radius: 22px;
+      padding: 24px 18px;
+    }
+
+    .powerups-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .powerup-card {
+      background: rgba(10, 16, 29, 0.85);
+      border: 1px solid rgba(139, 92, 246, 0.28);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .powerup-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .powerup-price {
+      color: #60a5fa;
+      font-weight: 800;
+      font-size: 0.92rem;
+      white-space: nowrap;
     }
 
     /* Footer */
     footer {
       text-align: center;
-      padding: 32px 20px;
-      border-top: 1px solid var(--border);
+      padding: 36px 20px;
+      border-top: 1px solid var(--border-subtle);
       color: var(--text-muted);
       font-size: 0.85rem;
     }
 
-    /* Sticky Bottom Bar (Mobile Only) */
+    /* Sticky Bottom Thumb-Zone Bar (Mobile Only) */
     .sticky-cta {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
       padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
-      background: rgba(9, 9, 11, 0.92);
+      background: rgba(4, 7, 13, 0.94);
       backdrop-filter: blur(12px);
-      border-top: 1px solid var(--border);
+      border-top: 1px solid var(--border-subtle);
       z-index: 100;
     }
 
@@ -407,18 +573,20 @@
     @media (min-width: 768px) {
       body { padding-bottom: 0; }
       .sticky-cta, .swipe-hint { display: none; }
-      .hero h1 { font-size: 3.5rem; max-width: 750px; margin: 0 auto 20px; }
+      .hero h1 { font-size: 3.4rem; max-width: 760px; margin: 0 auto 20px; }
       .hero p { max-width: 580px; margin: 0 auto 32px; }
       .hero .btn { max-width: 300px; margin: 0 auto; }
-      .features-list { grid-template-columns: repeat(2, 1fr); gap: 20px; }
-      .swipe-container { overflow-x: visible; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-      .pricing-card, .review-card { flex: unset; }
+      .features-list { grid-template-columns: repeat(2, 1fr); gap: 18px; }
+      .swipe-container { overflow-x: visible; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+      .pricing-card { flex: unset; }
+      .topups-grid { grid-template-columns: repeat(3, 1fr); }
+      .powerups-grid { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
 </head>
 <body>
 
-  <!-- Compact Header -->
+  <!-- Header -->
   <nav>
     <div class="logo">AURA</div>
     <a href="https://app.talkaura.ai" class="nav-login">Log In</a>
@@ -431,7 +599,7 @@
     <p>
       Jump straight into real-time voice calls and live lip-synced video avatars right in your phone's browser.
     </p>
-    <a href="https://app.talkaura.ai" class="btn">Start Free 10-Min Trial</a>
+    <a href="https://app.talkaura.ai" class="btn btn-pro">Start Free 10-Min Trial</a>
     <div class="hero-note">No App Store download • Works instantly on iOS & Android</div>
   </section>
 
@@ -477,13 +645,13 @@
 
   <!-- Pricing -->
   <section id="pricing">
-    <h2 class="section-title">Simple, Flexible Pricing</h2>
-    <p class="section-sub">Start free for 10 minutes. Cancel anytime.</p>
+    <h2 class="section-title">Pick Your AURA Plan</h2>
+    <p class="section-sub">Start free for 10 minutes. Upgrade or cancel anytime.</p>
 
     <!-- Monthly / Yearly Toggle -->
     <div class="billing-toggle">
       <div class="toggle-wrap">
-        <button class="toggle-btn active" id="btn-monthly" onclick="setBilling('monthly')">Monthly</button>
+        <button class="toggle-btn active-monthly" id="btn-monthly" onclick="setBilling('monthly')">Monthly</button>
         <button class="toggle-btn" id="btn-yearly" onclick="setBilling('yearly')">
           Yearly <span class="save-pill">SAVE 20%</span>
         </button>
@@ -494,99 +662,173 @@
 
     <div class="swipe-container">
       <!-- Starter -->
-      <div class="pricing-card">
+      <div class="pricing-card card-starter">
         <div>
-          <h3>Starter</h3>
-          <div class="price">$4.99<span>/mo</span></div>
-          <div class="billing-sub" style="color: var(--text-muted);">Billed monthly</div>
+          <div class="tier-name" style="margin-top: 28px;">Starter</div>
+          <div class="price">$4.99<span>/month</span></div>
+          <div class="billing-sub" style="color: var(--text-muted);">(billed monthly)</div>
           <div class="companion-pill">1 COMPANION</div>
           <ul class="plan-features">
-            <li>2 live video minutes / month</li>
-            <li>60 voice minutes / month</li>
+            <li>2 live video minutes / month (try face-to-face)</li>
+            <li>60 voice minutes / month (Orbs & Static mode)</li>
             <li>10 Starter voices (5 female, 5 male)</li>
-            <li>15 audio-reactive orbs & 24 colors</li>
-            <li>10 Saved Memories</li>
-            <li>$4.99 Credit-Back if you upgrade in 7 days</li>
+            <li>15 audio-reactive orbs & all 24 orb colors</li>
+            <li>10 Saved Memories (View & Delete)</li>
+            <li>Preset vibes & Base Voice Picker</li>
           </ul>
         </div>
-        <a href="https://app.talkaura.ai" class="btn btn-outline">Choose Starter</a>
+        <div>
+          <div class="credit-back-box">
+            <strong>$4.99 Credit-Back:</strong> Upgrade to Pro within 7 days and your $4.99 counts toward month 1 (pay just $20 instead of $24.99).
+          </div>
+          <a href="https://app.talkaura.ai" class="btn btn-starter">Choose Starter — $4.99/mo</a>
+        </div>
       </div>
 
       <!-- Pro Pack -->
-      <div class="pricing-card popular">
-        <div class="popular-tag">Most Popular</div>
+      <div class="pricing-card card-pro">
         <div>
-          <h3>Pro Pack</h3>
-          <div class="price" id="pro-price">$24.99<span>/mo</span></div>
+          <div class="tier-badge badge-pro">✨ Most Popular</div>
+          <div class="tier-name">Pro Pack</div>
+          <div class="price" id="pro-price">$24.99<span>/month</span></div>
           <div class="billing-sub" id="pro-sub"></div>
           <div class="companion-pill">2 COMPANIONS</div>
+
+          <div class="video-highlight">
+            <div class="video-highlight-title">✨ 20 live video minutes / month</div>
+            <span class="value-pill">$9.99 VALUE — ON US</span>
+          </div>
+
           <ul class="plan-features">
-            <li>20 live video minutes / month</li>
-            <li>200 voice minutes / month</li>
-            <li>110 Pro Avatars + 60 Voices</li>
-            <li>Live Outfit Swapper (3 Looks)</li>
+            <li>200 voice minutes / month (Orbs / Static)</li>
+            <li>Full-Screen Live Video Calls (tap Orb Mode anytime to save mins)</li>
+            <li>2 Companions with Long-Term Memory</li>
+            <li>110 Pro Avatars + 60 Voices (up to 6,600 combos)</li>
+            <li>Live Outfit Swapper (3 Looks) & Flirty looping avatars</li>
             <li>25 Saved Memories & Persona Vibes</li>
-            <li>5 AI Selfies / mo & 2-Companion Group Chat</li>
-            <li>Unlimited text chat</li>
+            <li>5 AI Selfies / mo + 2-Companion Group Chat</li>
+            <li>Unlimited text chat without burning voice minutes</li>
           </ul>
         </div>
-        <a href="https://app.talkaura.ai" class="btn">Unlock Pro</a>
+        <a href="https://app.talkaura.ai" class="btn btn-pro" id="pro-cta">Unlock Pro — $24.99/mo</a>
       </div>
 
       <!-- VIP Pack -->
-      <div class="pricing-card">
-        <div class="popular-tag" style="background: #6d28d9;">All-Access</div>
+      <div class="pricing-card card-vip">
         <div>
-          <h3>VIP Pack</h3>
-          <div class="price" id="vip-price">$49.99<span>/mo</span></div>
+          <div class="tier-badge badge-vip">👑 All-Access</div>
+          <div class="tier-name">VIP Pack</div>
+          <div class="price" id="vip-price">$49.99<span>/month</span></div>
           <div class="billing-sub" id="vip-sub"></div>
           <div class="companion-pill">5 COMPANIONS</div>
-          <ul class="plan-features">
-            <li>90 live video minutes / mo + Custom Uploads</li>
-            <li>250 voice minutes / month</li>
-            <li>Custom Companion Builder (up to 5)</li>
-            <li>Real-Time Lip-Sync Avatars</li>
-            <li>Full Wardrobe (All 7 Looks) + AI Stylist</li>
-            <li>50 Memories + Shared Profile Vault</li>
-            <li>30 AI Selfies / mo & 5-Companion Group Chat</li>
+
+          <div class="video-highlight">
+            <div class="video-highlight-title">✨ 90 live video minutes / mo + Custom Uploads</div>
+            <span class="value-pill">$35+ VALUE INCLUDED</span>
+          </div>
+
+          <ul class="plan-features" style="margin-bottom: 12px;">
+            <li>250 voice minutes / month (Orbs / Static)</li>
+          </ul>
+
+          <div style="font-size: 0.85rem; font-weight: 700; margin-bottom: 10px;">Everything in Pro, plus:</div>
+
+          <div class="vip-perk-box">⭐ <strong>Custom Companion Builder</strong> — Design up to 5 custom Human, Anime & Cartoon companions in seconds</div>
+          <div class="vip-perk-box">⭐ <strong>Real-Time Lip-Sync Avatars</strong> — Natural, face-to-face mouth and head movement as they speak</div>
+          <div class="vip-perk-box">⭐ <strong>Full Wardrobe (All 7 Looks) + AI Stylist</strong> — 5 custom AI outfit prompts/month live during calls</div>
+          <div class="vip-perk-box">⭐ <strong>50 Memories + Shared Profile</strong> — 5 independent vaults synced across all 5 companions</div>
+          <div class="vip-perk-box">⭐ <strong>Full Persona & Voice Designer</strong> — 2,500-char Backstory, Pace Slider, Accent Notes & Photo Upload</div>
+
+          <ul class="plan-features" style="margin-top: 12px;">
+            <li>30 AI Selfies / mo + watermark-free video clips</li>
+            <li>Up to 5-Companion Group Chat</li>
+            <li>All 110 Pro + Anime & Cartoon avatars + 65 voices</li>
           </ul>
         </div>
-        <a href="https://app.talkaura.ai" class="btn btn-outline">Go VIP</a>
+        <a href="https://app.talkaura.ai" class="btn btn-vip" id="vip-cta">Go VIP — $49.99/mo</a>
       </div>
     </div>
 
-    <!-- Top-Ups & Power-Ups Callout -->
-    <div class="topup-box">
-      <h3>♾️ Need Extra Minutes? Top-Ups Never Expire.</h3>
-      <p>
-        Grab Voice or Live Video Top-Up Packs anytime starting at <strong>$9.99</strong>—they roll over forever. 
-        Plus optional Power-Ups like Extra Companion Slots ($4.99/mo) and Memory Vault Expansion ($4.99 one-time).
+    <div class="trust-strip">
+      ✓ Cancel anytime &nbsp;•&nbsp; ✓ Instant access &nbsp;•&nbsp; ✓ Top-up minutes never expire
+    </div>
+
+    <!-- Top-Up Minute Packs -->
+    <div class="topups-section">
+      <div class="topups-header">
+        <div>
+          <h3 style="font-size: 1.2rem; font-weight: 800;">⚡ Top-Up Minute Packs</h3>
+          <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 4px;">
+            Purchased top-up minutes <strong>never expire</strong> and roll over until you use them. Works on Starter, Pro, and VIP.
+          </p>
+        </div>
+        <span class="never-expire-pill">∞ NEVER EXPIRE • ROLL OVER FOREVER</span>
+      </div>
+
+      <div class="topups-grid">
+        <div class="topup-card">
+          <div>
+            <h4 style="font-size: 1.05rem;">Quick Boost Pack</h4>
+            <div style="font-size: 0.9rem; color: #cbd5e1; margin-top: 2px;">100 voice mins</div>
+            <div class="topup-meta">Never expires • Rolls over monthly</div>
+          </div>
+          <a href="https://app.talkaura.ai" class="btn btn-starter">Add 100m — $9.99</a>
+        </div>
+
+        <div class="topup-card best-val">
+          <div>
+            <span class="tier-badge badge-pro" style="margin-bottom: 8px;">Best Value</span>
+            <h4 style="font-size: 1.05rem;">Power Pack</h4>
+            <div style="font-size: 0.9rem; color: #cbd5e1; margin-top: 2px;">250 voice mins</div>
+            <div class="topup-meta">Never expires • Rolls over monthly</div>
+          </div>
+          <a href="https://app.talkaura.ai" class="btn btn-pro">Add 250m — $22.99</a>
+        </div>
+
+        <div class="topup-card">
+          <div>
+            <h4 style="font-size: 1.05rem;">Mega Pack</h4>
+            <div style="font-size: 0.9rem; color: #cbd5e1; margin-top: 2px;">600 voice mins</div>
+            <div class="topup-meta">Never expires • Rolls over monthly</div>
+          </div>
+          <a href="https://app.talkaura.ai" class="btn btn-vip">Add 600m — $49.99</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Power-Up Add-Ons -->
+    <div class="powerups-section">
+      <h3 style="font-size: 1.2rem; font-weight: 800;">Power-Up Add-Ons</h3>
+      <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 4px;">
+        Optional digital upgrades you can add anytime without switching plans.
       </p>
-    </div>
-  </section>
 
-  <!-- Reviews -->
-  <section id="testimonials">
-    <h2 class="section-title">Early User Reviews</h2>
-    <div class="swipe-hint">← Swipe reviews →</div>
+      <div class="powerups-grid">
+        <div class="powerup-card">
+          <div>
+            <div class="powerup-top">
+              <h4 style="font-size: 1.02rem;">Extra Companion Slot</h4>
+              <span class="powerup-price">$4.99/mo</span>
+            </div>
+            <p style="font-size: 0.86rem; color: var(--text-muted); margin-top: 6px;">
+              Add a 3rd companion to your Pro plan without upgrading to VIP.
+            </p>
+          </div>
+          <a href="https://app.talkaura.ai" class="btn btn-starter">Add Slot — $4.99/mo</a>
+        </div>
 
-    <div class="swipe-container">
-      <div class="review-card">
-        <p class="quote">"Way easier to set up than Kindroid. I just tapped a button and started talking on my drive home."</p>
-        <div class="author">Marcus T.</div>
-        <div class="author-role">Pro Member</div>
-      </div>
-
-      <div class="review-card">
-        <p class="quote">"The live video lip-syncing and outfit swapper are wild, and I love that top-up minutes never expire."</p>
-        <div class="author">Elena R.</div>
-        <div class="author-role">VIP Member</div>
-      </div>
-
-      <div class="review-card">
-        <p class="quote">"Works smoothly right on my phone screen. The glowing orb mode is awesome for late-night chats."</p>
-        <div class="author">Devon K.</div>
-        <div class="author-role">Starter Member</div>
+        <div class="powerup-card">
+          <div>
+            <div class="powerup-top">
+              <h4 style="font-size: 1.02rem;">Memory Vault Expansion</h4>
+              <span class="powerup-price">$4.99 one-time</span>
+            </div>
+            <p style="font-size: 0.86rem; color: var(--text-muted); margin-top: 6px;">
+              Expand your VIP Memory Vault from 50 to 200 pinned memories forever.
+            </p>
+          </div>
+          <a href="https://app.talkaura.ai" class="btn btn-starter">Expand Vault — $4.99</a>
+        </div>
       </div>
     </div>
   </section>
@@ -597,9 +839,9 @@
     <p style="margin-top: 6px;">Support: talkaura.ai@gmail.com</p>
   </footer>
 
-  <!-- Sticky Bottom Thumb-Zone Button (Mobile Only) -->
+  <!-- Sticky Bottom Bar (Mobile Only) -->
   <div class="sticky-cta">
-    <a href="https://app.talkaura.ai" class="btn">Start Free 10-Min Trial</a>
+    <a href="https://app.talkaura.ai" class="btn btn-pro">Start Free 10-Min Trial</a>
   </div>
 
   <script>
@@ -608,23 +850,29 @@
       const btnYearly = document.getElementById('btn-yearly');
       const proPrice = document.getElementById('pro-price');
       const proSub = document.getElementById('pro-sub');
+      const proCta = document.getElementById('pro-cta');
       const vipPrice = document.getElementById('vip-price');
       const vipSub = document.getElementById('vip-sub');
+      const vipCta = document.getElementById('vip-cta');
 
       if (mode === 'yearly') {
-        btnYearly.classList.add('active');
-        btnMonthly.classList.remove('active');
+        btnYearly.classList.add('active-yearly');
+        btnMonthly.classList.remove('active-monthly');
         proPrice.innerHTML = '$19.99<span>/mo</span>';
         proSub.textContent = 'Billed $239/year (Save $60)';
+        proCta.textContent = 'Unlock Pro — $19.99/mo';
         vipPrice.innerHTML = '$39.99<span>/mo</span>';
         vipSub.textContent = 'Billed $479/year (Save $120)';
+        vipCta.textContent = 'Go VIP — $39.99/mo';
       } else {
-        btnMonthly.classList.add('active');
-        btnYearly.classList.remove('active');
-        proPrice.innerHTML = '$24.99<span>/mo</span>';
+        btnMonthly.classList.add('active-monthly');
+        btnYearly.classList.remove('active-yearly');
+        proPrice.innerHTML = '$24.99<span>/month</span>';
         proSub.textContent = '';
-        vipPrice.innerHTML = '$49.99<span>/mo</span>';
+        proCta.textContent = 'Unlock Pro — $24.99/mo';
+        vipPrice.innerHTML = '$49.99<span>/month</span>';
         vipSub.textContent = '';
+        vipCta.textContent = 'Go VIP — $49.99/mo';
       }
     }
   </script>
