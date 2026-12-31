@@ -65,12 +65,12 @@
       z-index: 0;
     }
 
-    /* Sticky Navigation with Top-Left Logo Reveal */
+    /* Sticky Navigation with Taller Top-Left Logo Reveal */
     nav {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 8px 20px;
+      padding: 8px 16px;
       position: sticky;
       top: 0;
       background: rgba(3, 6, 13, 0.88);
@@ -79,20 +79,20 @@
       z-index: 100;
     }
 
-    /* Cropped & Transparent Logo Reveal Container */
+    /* Taller & Wider Logo Reveal Container so bottom text is fully visible */
     .logo-reveal-link {
       display: block;
       position: relative;
-      width: 96px;
-      height: 70px;
+      width: 135px;
+      height: 108px;
       overflow: hidden;
       flex-shrink: 0;
     }
 
     .logo-reveal-video {
       position: absolute;
-      top: -6px;
-      left: -6px;
+      top: -4px;
+      left: -4px;
       width: 265px;
       height: auto;
       mix-blend-mode: screen; /* Makes the black video background transparent */
@@ -187,7 +187,7 @@
     /* Hero */
     .hero {
       text-align: center;
-      padding: 36px 16px 28px;
+      padding: 28px 16px 28px;
     }
 
     .hero-badge {
