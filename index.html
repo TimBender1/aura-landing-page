@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AURA — Real-Time Voice & Video AI Companions</title>
+  <style>
+    :root {
+      --bg-dark: #09090b;
+      --bg-card: #18181b;
+      --border: #27272a;
+      --text-main: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --accent: #8b5cf6;
+      --accent-hover: #7c3aed;
+      --accent-glow: rgba(139, 92, 246, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.5;
+      /* Extra bottom padding so the sticky mobile bar doesn't cover the footer */
+      padding-bottom: 90px;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Compact Mobile Header */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 20px;
+      position: sticky;
+      top: 0;
+      background: rgba(9, 9, 11, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      z-index: 50;
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      background: linear-gradient(90deg, #c084fc, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-login {
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+    }
+
+    /* Buttons (Large Touch Targets: min 48px height) */
+    .btn {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      min-height: 52px;
+      background-color: var(--accent);
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border-radius: 14px;
+      box-shadow: 0 4px 20px var(--accent-glow);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-outline {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      box-shadow: none;
+    }
+
+    /* Sections */
+    section {
+      padding: 48px 20px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    /* Hero (Fits cleanly on a phone screen) */
+    .hero {
+      text-align: center;
+      padding: 44px 20px 36px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(139, 92, 246, 0.15);
+      color: #c4b5fd;
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: 2.15rem;
+      line-height: 1.15;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+
+    .hero-note {
+      margin-top: 12px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Features (Compact 2-column or stacked cards) */
+    .features-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .feature-icon {
+      font-size: 1.6rem;
+      background: rgba(139, 92, 246, 0.12);
+      padding: 10px;
+      border-radius: 12px;
+      line-height: 1;
+    }
+
+    .feature-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .feature-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Horizontal Swipeable Carousel for Pricing & Reviews on Mobile */
+    .swipe-container {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: 8px 4px 20px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none; /* Hide scrollbar Firefox */
+    }
+    .swipe-container::-webkit-scrollbar {
+      display: none; /* Hide scrollbar Chrome/Safari */
+    }
+
+    .swipe-hint {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #a78bfa;
+      margin-bottom: 12px;
+    }
+
+    .pricing-card {
+      flex: 0 0 85%;
+      scroll-snap-align: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .pricing-card.popular {
+      border-color: var(--accent);
+      box-shadow: 0 0 24px var(--accent-glow);
+    }
+
+    .popular-tag {
+      position: absolute;
+      top: -11px;
+      right: 20px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .price {
+      font-size: 2.25rem;
+      font-weight: 800;
+      margin: 10px 0 4px;
+    }
+
+    .price span {
+      font-size: 0.95rem;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .plan-features {
+      list-style: none;
+      margin: 20px 0 24px;
+    }
+
+    .plan-features li {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .plan-features li::before {
+      content: "✓ ";
+      color: #a78bfa;
+      font-weight: bold;
+      margin-right: 6px;
+    }
+
+    /* Testimonials */
+    .review-card {
+      flex: 0 0 82%;
+      scroll-snap-align: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .quote {
+      font-size: 0.95rem;
+      font-style: italic;
+      margin-bottom: 14px;
+    }
+
+    .author {
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .author-role {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 32px 20px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    /* Sticky Bottom Bar (Mobile Only) */
+    .sticky-cta {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+      background: rgba(9, 9, 11, 0.92);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      z-index: 100;
+    }
+
+    /* Desktop Adjustments (Automatically kicks in on larger screens) */
+    @media (min-width: 768px) {
+      body { padding-bottom: 0; }
+      .sticky-cta, .swipe-hint { display: none; }
+      .hero h1 { font-size: 3.5rem; max-width: 750px; margin: 0 auto 20px; }
+      .hero p { max-width: 580px; margin: 0 auto 32px; }
+      .hero .btn { max-width: 300px; margin: 0 auto; }
+      .features-list { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+      .swipe-container { overflow-x: visible; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+      .pricing-card, .review-card { flex: unset; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Compact Header -->
+  <nav>
+    <div class="logo">AURA</div>
+    <a href="YOUR_APP_LOGIN_URL" class="nav-login">Log In</a>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="badge">✨ Voice-First & Live Video AI</div>
+    <h1>Talk to an AI That Actually Listens & Remembers.</h1>
+    <p>
+      No robotic text boxes. Jump straight into real-time voice calls and live lip-synced video avatars right in your phone's browser.
+    </p>
+    <a href="YOUR_APP_LOGIN_URL" class="btn">Start Free 10-Min Trial</a>
+    <div class="hero-note">No App Store download • Works instantly on iOS & Android</div>
+  </section>
+
+  <!-- Features -->
+  <section id="features">
+    <h2 class="section-title">Why People Switch to AURA</h2>
+    <p class="section-sub">Zero complicated setup. Just tap and talk.</p>
+
+    <div class="features-list">
+      <div class="feature-card">
+        <div class="feature-icon">🎙️</div>
+        <div>
+          <h3>Instant Real-Time Voice</h3>
+          <p>20 natural voices and 15 glowing reactive orbs with zero awkward lag.</p>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🎥</div>
+        <div>
+          <h3>Live Video Avatars</h3>
+          <p>Real-time lip-synced Human, Anime, 3D Cartoon, and Fantasy companions.</p>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🧠</div>
+        <div>
+          <h3>Memory Included</h3>
+          <p>Remembers your stories and preferences—no expensive "Ultra" memory add-ons.</p>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📱</div>
+        <div>
+          <h3>Direct Web App</h3>
+          <p>Add to your home screen in 2 taps. No app store censorship or extra fees.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing (Swipeable on Phone) -->
+  <section id="pricing">
+    <h2 class="section-title">Simple, All-In Pricing</h2>
+    <p class="section-sub">Start free for 10 minutes. Cancel anytime.</p>
+    <div class="swipe-hint">← Swipe to compare plans →</div>
+
+    <div class="swipe-container">
+      <!-- Pro First or Middle: Keeping Starter -> Pro -> VIP -->
+      <div class="pricing-card">
+        <div>
+          <h3>Starter</h3>
+          <div class="price">$4.99<span>/mo</span></div>
+          <ul class="plan-features">
+            <li>60 Voice Minutes / mo</li>
+            <li>15 Reactive Talking Orbs</li>
+            <li>20 Mix-and-Match Voices</li>
+            <li>Long-Term Memory Included</li>
+          </ul>
+        </div>
+        <a href="YOUR_STRIPE_STARTER_LINK" class="btn btn-outline">Get Starter</a>
+      </div>
+
+      <div class="pricing-card popular">
+        <div class="popular-tag">Most Popular</div>
+        <div>
+          <h3>Pro</h3>
+          <div class="price">$24.99<span>/mo</span></div>
+          <ul class="plan-features">
+            <li>200 Voice Minutes / mo</li>
+            <li>20 Live Video Minutes / mo</li>
+            <li>Up to 2 Active Companions</li>
+            <li>Full Avatar Roster & Outfits</li>
+            <li>Daily Check-In Notifications</li>
+          </ul>
+        </div>
+        <a href="YOUR_STRIPE_PRO_LINK" class="btn">Get Pro</a>
+      </div>
+
+      <div class="pricing-card">
+        <div>
+          <h3>VIP</h3>
+          <div class="price">$49.99<span>/mo</span></div>
+          <ul class="plan-features">
+            <li>250 Voice Minutes / mo</li>
+            <li>90 Live Video Minutes / mo</li>
+            <li>Up to 5 Active Companions</li>
+            <li>Custom Companion Builder</li>
+            <li>5 Monthly Custom Outfits</li>
+          </ul>
+        </div>
+        <a href="YOUR_STRIPE_VIP_LINK" class="btn btn-outline">Get VIP</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews (Swipeable on Phone) -->
+  <section id="testimonials">
+    <h2 class="section-title">Early User Reviews</h2>
+    <div class="swipe-hint">← Swipe reviews →</div>
+
+    <div class="swipe-container">
+      <div class="review-card">
+        <p class="quote">"Way easier to set up than Kindroid. I just tapped a button and started talking on my drive home."</p>
+        <div class="author">Marcus T.</div>
+        <div class="author-role">Pro Member</div>
+      </div>
+
+      <div class="review-card">
+        <p class="quote">"The live video lip-syncing is wild, and I love that I don't have to pay extra add-on fees just for memory."</p>
+        <div class="author">Elena R.</div>
+        <div class="author-role">VIP Member</div>
+      </div>
+
+      <div class="review-card">
+        <p class="quote">"Works smoothly right on my phone screen. The glowing orb mode is awesome for late-night chats."</p>
+        <div class="author">Devon K.</div>
+        <div class="author-role">Starter Member</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 AURA (talkaura.ai)</p>
+    <p style="margin-top: 6px;">Support: talkaura.ai@gmail.com</p>
+  </footer>
+
+  <!-- Sticky Bottom Thumb-Zone Button (Mobile Only) -->
+  <div class="sticky-cta">
+    <a href="YOUR_APP_LOGIN_URL" class="btn">Start Free 10-Min Trial</a>
+  </div>
+
+</body>
+</html>
