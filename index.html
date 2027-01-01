@@ -1159,6 +1159,7 @@
       const currentText = card.querySelector('.play-text');
 
       if (video.muted || video.paused) {
+        video.currentTime = 0; // Restart video from the beginning when audio is turned on
         video.muted = false;
         video.play();
         if (currentIcon) currentIcon.textContent = '🔇';
