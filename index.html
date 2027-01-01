@@ -65,7 +65,7 @@
       z-index: 0;
     }
 
-    /* Sticky Navigation */
+/* Sticky Navigation */
     nav {
       display: flex;
       justify-content: space-between;
@@ -73,29 +73,29 @@
       padding: 6px 16px;
       position: sticky;
       top: 0;
-      background: rgba(3, 6, 13, 0.94);
+      background: #03060d; /* Matches page background so blend mode is seamless */
       border-bottom: 1px solid rgba(255, 255, 255, 0.04);
       z-index: 100;
     }
 
-    /* Transparent, Bigger, Tightly Cropped Logo Reveal */
+    /* Same Logo Size, Taller Box for Full Text, Transparent Background */
     .logo-reveal-link {
       display: block;
       position: relative;
-      width: 175px;
-      height: 148px;
+      width: 215px;
+      height: 190px;
       overflow: hidden;
       flex-shrink: 0;
-      mix-blend-mode: screen; /* Applied to outer box so Chrome Android makes black transparent */
+      mix-blend-mode: lighten; /* Drops pure black completely, keeps neon glow vivid */
     }
 
     .logo-reveal-video {
       position: absolute;
       top: -8px;
-      left: -10px;
-      width: 520px;
+      left: -8px;
+      width: 520px; /* Keeps logo the exact same size */
       height: auto;
-      filter: contrast(1.15) brightness(1.05); /* Crushes dark gray edges to pure black so they vanish */
+      filter: brightness(0.88) contrast(1.35); /* Crushes dark-gray video box to pure black */
       pointer-events: none;
     }
 
