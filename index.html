@@ -236,6 +236,7 @@
       flex-direction: column;
       justify-content: space-between;
       padding: 18px;
+      cursor: pointer;
       box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6), 0 0 24px rgba(6, 182, 212, 0.15);
     }
 
@@ -699,10 +700,10 @@
       Jump straight into real-time voice calls and live lip-synced video avatars right in your phone's browser. No typing required.
     </p>
 
-    <!-- The Hook: Seraphina Live Video Card -->
-    <div class="audio-preview-card">
-      <video id="hero-video" class="hero-video-bg" autoplay loop muted playsinline>
-        <source src="seraphina.mp4" type="video/mp4" />
+    <!-- The Hook: Seraphina Live Video Card (Tap anywhere on card to play/unmute) -->
+    <div class="audio-preview-card" onclick="toggleVoiceSample()">
+      <video id="hero-video" class="hero-video-bg" autoplay loop muted playsinline preload="auto">
+        <source src="seraphina.mp4#t=0.001" type="video/mp4" />
       </video>
       <div class="hero-video-overlay"></div>
 
@@ -714,7 +715,7 @@
         <div class="wave-bars" id="wave-container">
           <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
         </div>
-        <button class="voice-play-btn" onclick="toggleVoiceSample()">
+        <button class="voice-play-btn" type="button">
           <span id="play-icon">🔊</span> <span id="play-text">Tap to Hear Voice</span>
         </button>
       </div>
@@ -741,38 +742,41 @@
     <div class="section-header">
       <div class="section-tag">Instant Connections</div>
       <h2 class="section-title">Meet Your Companions</h2>
-      <p class="section-sub">Swipe through ready-to-talk characters</p>
+      <p class="section-sub">Tap any companion to preview their voice & video</p>
     </div>
     <div class="swipe-hint">← Swipe to browse →</div>
     <div class="swipe-container">
-      <div class="companion-card" onclick="window.location.href='https://app.talkaura.ai'">
+      <div class="companion-card" onclick="toggleCompanionVideo(this)">
         <div class="companion-avatar">
-          <video class="companion-video" autoplay loop muted playsinline>
-            <source src="cassian.mp4" type="video/mp4" />
+          <video class="companion-video" loop muted playsinline preload="auto">
+            <source src="cassian.mp4#t=0.001" type="video/mp4" />
           </video>
         </div>
         <div class="companion-name">Cassian</div>
-        <div class="companion-vibe">Warm • Thoughtful • Companion</div>
+        <div class="companion-vibe">Tap video to play • Warm & Thoughtful</div>
+        <a href="https://app.talkaura.ai" class="btn btn-outline" style="min-height: 40px; margin-top: 12px; font-size: 0.85rem;" onclick="event.stopPropagation()">Talk to Cassian</a>
       </div>
 
-      <div class="companion-card" onclick="window.location.href='https://app.talkaura.ai'">
+      <div class="companion-card" onclick="toggleCompanionVideo(this)">
         <div class="companion-avatar">
-          <video class="companion-video" autoplay loop muted playsinline>
-            <source src="lumi.mp4" type="video/mp4" />
+          <video class="companion-video" loop muted playsinline preload="auto">
+            <source src="lumi.mp4#t=0.001" type="video/mp4" />
           </video>
         </div>
         <div class="companion-name">Lumi</div>
-        <div class="companion-vibe">Anime • Playful • Energetic</div>
+        <div class="companion-vibe">Tap video to play • Playful & Energetic</div>
+        <a href="https://app.talkaura.ai" class="btn btn-outline" style="min-height: 40px; margin-top: 12px; font-size: 0.85rem;" onclick="event.stopPropagation()">Talk to Lumi</a>
       </div>
 
-      <div class="companion-card" onclick="window.location.href='https://app.talkaura.ai'">
+      <div class="companion-card" onclick="toggleCompanionVideo(this)">
         <div class="companion-avatar">
-          <video class="companion-video" autoplay loop muted playsinline>
-            <source src="bodie.mp4" type="video/mp4" />
+          <video class="companion-video" loop muted playsinline preload="auto">
+            <source src="bodie.mp4#t=0.001" type="video/mp4" />
           </video>
         </div>
         <div class="companion-name">Bodie</div>
-        <div class="companion-vibe">Chill • Creative • Late Night</div>
+        <div class="companion-vibe">Tap video to play • Chill & Creative</div>
+        <a href="https://app.talkaura.ai" class="btn btn-outline" style="min-height: 40px; margin-top: 12px; font-size: 0.85rem;" onclick="event.stopPropagation()">Talk to Bodie</a>
       </div>
     </div>
   </section>
@@ -1038,7 +1042,13 @@
       const icon = document.getElementById('play-icon');
       const text = document.getElementById('play-text');
 
-      if (heroVideo.muted) {
+      // Pause/mute any companion videos
+      document.querySelectorAll('.companion-video').forEach(v => {
+        v.pause();
+        v.muted = true;
+      });
+
+      if (heroVideo.muted || heroVideo.paused) {
         heroVideo.muted = false;
         heroVideo.play();
         container.classList.add('playing');
@@ -1049,6 +1059,33 @@
         container.classList.remove('playing');
         icon.textContent = '🔊';
         text.textContent = 'Tap to Hear Voice';
+      }
+    }
+
+    function toggleCompanionVideo(card) {
+      const video = card.querySelector('video');
+      const heroVideo = document.getElementById('hero-video');
+      const allVideos = document.querySelectorAll('.companion-video, #hero-video');
+
+      // Mute/pause other videos so two voices don't overlap
+      allVideos.forEach(v => {
+        if (v !== video) {
+          v.muted = true;
+          if (v !== heroVideo) v.pause();
+        }
+      });
+
+      // Reset hero button label if hero was playing
+      document.getElementById('wave-container').classList.remove('playing');
+      document.getElementById('play-icon').textContent = '🔊';
+      document.getElementById('play-text').textContent = 'Tap to Hear Voice';
+
+      if (video.paused || video.muted) {
+        video.muted = false;
+        video.play();
+      } else {
+        video.pause();
+        video.muted = true;
       }
     }
 
