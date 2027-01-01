@@ -70,32 +70,32 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 6px 16px;
+      padding: 2px 16px 4px; /* Tighter top & bottom bar padding */
       position: sticky;
       top: 0;
-      background: #03060d; /* Matches page background so blend mode is seamless */
+      background: #03060d;
       border-bottom: 1px solid rgba(255, 255, 255, 0.04);
       z-index: 100;
     }
 
-    /* Same Logo Size, Taller Box for Full Text, Transparent Background */
+    /* Tightly Cropped Right Under the Text */
     .logo-reveal-link {
       display: block;
       position: relative;
       width: 215px;
-      height: 190px;
+      height: 160px; /* Pulls the bottom bar up 30px */
       overflow: hidden;
       flex-shrink: 0;
-      mix-blend-mode: lighten; /* Drops pure black completely, keeps neon glow vivid */
+      mix-blend-mode: lighten;
     }
 
     .logo-reveal-video {
       position: absolute;
-      top: -8px;
+      top: -12px; /* Shifts logo up 4px to trim dead space at the top */
       left: -8px;
-      width: 520px; /* Keeps logo the exact same size */
+      width: 520px;
       height: auto;
-      filter: brightness(0.88) contrast(1.35); /* Crushes dark-gray video box to pure black */
+      filter: brightness(0.88) contrast(1.35);
       pointer-events: none;
     }
 
