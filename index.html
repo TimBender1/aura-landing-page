@@ -342,6 +342,7 @@
     }
 
     .feature-badge {
+      display: inline-block;
       font-size: 0.66rem;
       font-weight: 800;
       letter-spacing: 0.6px;
@@ -349,6 +350,12 @@
       padding: 4px 10px;
       border-radius: 999px;
       white-space: nowrap;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .feature-badge:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.18);
     }
 
     .feature-badge-pro {
@@ -822,7 +829,7 @@
     </div>
   </section>
 
-  <!-- Bento Grid Section with Clean SVG Icons, Benefit Titles & PRO/VIP Badges -->
+  <!-- Bento Grid Section with Clean SVG Icons, Benefit Titles & Clickable PRO/VIP Badges -->
   <section id="features">
     <div class="section-header">
       <div class="section-tag">Next-Gen Technology</div>
@@ -856,7 +863,7 @@
                 <rect width="14" height="12" x="2" y="6" rx="2" ry="2"/>
               </svg>
             </div>
-            <span class="feature-badge feature-badge-pro">✨ PRO &amp; VIP</span>
+            <a href="#pricing" class="feature-badge feature-badge-pro">✨ PRO &amp; VIP</a>
           </div>
           <h3>Live Video Avatars</h3>
           <p>Real-time lip-synced Human, Anime, and Cartoon characters that move and react while you speak face-to-face.</p>
@@ -889,7 +896,7 @@
                 <path d="M21 5h-4"/>
               </svg>
             </div>
-            <span class="feature-badge feature-badge-vip">👑 VIP</span>
+            <a href="#pricing" class="feature-badge feature-badge-vip">👑 VIP</a>
           </div>
           <h3>Custom Companion Builder</h3>
           <p>Design your companion's backstory, speaking pace, accent notes, and personality vibe in seconds.</p>
@@ -904,10 +911,10 @@
                 <path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23Z"/>
               </svg>
             </div>
-            <span class="feature-badge feature-badge-pro">✨ PRO &amp; VIP</span>
+            <a href="#pricing" class="feature-badge feature-badge-pro">✨ PRO &amp; VIP</a>
           </div>
-          <h3>Live Outfit Swapper</h3>
-          <p>Change your avatar's style, wardrobe, and setting mid-call with 7 unlocked looks and custom AI prompts.</p>
+          <h3>Live Outfits &amp; AI Selfies</h3>
+          <p>Swap your avatar's style, wardrobe, and setting mid-call with up to 7 unlocked looks, plus get up to 30 custom AI selfies every month.</p>
         </div>
       </div>
 
@@ -916,19 +923,23 @@
           <div class="bento-card-top">
             <div class="bento-icon" style="color: var(--cyan);">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>
-                <path d="m9 12 2 2 4-4"/>
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
               </svg>
             </div>
+            <a href="#pricing" class="feature-badge feature-badge-pro">✨ PRO &amp; VIP</a>
           </div>
-          <h3>100% Private. No Download.</h3>
-          <p>Add to your home screen in 2 taps. Zero App Store downloads, zero store fees, and complete conversational privacy.</p>
+          <h3>Group Chats &amp; Daily Check-Ins</h3>
+          <p>Talk with up to 5 companions in the same room at once, and get free daily or hourly check-in notifications so they reach out first.</p>
         </div>
       </div>
     </div>
 
     <div class="features-cta">
       <a href="https://app.talkaura.ai" class="btn btn-cyan">Start Your Free 10-Min Trial →</a>
+      <div class="hero-note">No credit card required • Cancel anytime</div>
     </div>
   </section>
 
