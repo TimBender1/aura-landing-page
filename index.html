@@ -65,12 +65,12 @@
       z-index: 0;
     }
 
-/* Sticky Navigation */
+    /* Sticky Navigation */
     nav {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 2px 16px 4px; /* Tighter top & bottom bar padding */
+      padding: 2px 16px 4px;
       position: sticky;
       top: 0;
       background: #03060d;
@@ -78,12 +78,12 @@
       z-index: 100;
     }
 
-    /* Tightly Cropped Right Under the Text */
+    /* Tightly Cropped, Transparent Logo Reveal */
     .logo-reveal-link {
       display: block;
       position: relative;
       width: 215px;
-      height: 160px; /* Pulls the bottom bar up 30px */
+      height: 160px;
       overflow: hidden;
       flex-shrink: 0;
       mix-blend-mode: lighten;
@@ -91,7 +91,7 @@
 
     .logo-reveal-video {
       position: absolute;
-      top: -12px; /* Shifts logo up 4px to trim dead space at the top */
+      top: -12px;
       left: -8px;
       width: 520px;
       height: auto;
@@ -222,45 +222,44 @@
       margin: 0 auto 28px;
     }
 
-    /* Audio Preview Card */
+    /* Hero Seraphina Video Card */
     .audio-preview-card {
       position: relative;
       max-width: 320px;
       margin: 0 auto 28px;
       aspect-ratio: 4/5;
       border-radius: 24px;
-      background: linear-gradient(180deg, #0f172a 0%, #050a14 100%);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: #050a14;
+      border: 1px solid rgba(6, 182, 212, 0.3);
       overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 20px;
-      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
+      padding: 18px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6), 0 0 24px rgba(6, 182, 212, 0.15);
     }
 
-    .orb-container {
+    .hero-video-bg {
       position: absolute;
-      top: 45%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 140px;
-      height: 140px;
-    }
-
-    .orb {
+      inset: 0;
       width: 100%;
       height: 100%;
-      border-radius: 50%;
-      background: radial-gradient(circle, #06b6d4 0%, #8b5cf6 50%, #ec4899 100%);
-      box-shadow: 0 0 45px rgba(6, 182, 212, 0.6), 0 0 80px rgba(139, 92, 246, 0.4);
-      filter: blur(1px);
-      animation: pulseOrb 4s infinite ease-in-out;
+      object-fit: cover;
+      z-index: 1;
     }
 
-    @keyframes pulseOrb {
-      0%, 100% { transform: scale(1); filter: brightness(1); }
-      50% { transform: scale(1.12); filter: brightness(1.3) drop-shadow(0 0 25px rgba(6, 182, 212, 0.8)); }
+    .hero-video-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(3, 6, 13, 0.55) 0%, rgba(3, 6, 13, 0.05) 35%, rgba(3, 6, 13, 0.85) 100%);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .hero-card-top,
+    .hero-card-bottom {
+      position: relative;
+      z-index: 3;
     }
 
     .wave-bars {
@@ -268,10 +267,9 @@
       align-items: center;
       justify-content: center;
       gap: 3px;
-      height: 36px;
-      margin-top: auto;
-      margin-bottom: 12px;
-      opacity: 0.6;
+      height: 28px;
+      margin-bottom: 10px;
+      opacity: 0.75;
     }
     .wave-bar {
       width: 3px;
@@ -288,13 +286,13 @@
 
     @keyframes bounceWave {
       0%, 100% { height: 6px; }
-      50% { height: 32px; }
+      50% { height: 26px; }
     }
 
     .voice-play-btn {
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(3, 6, 13, 0.65);
       backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       color: #fff;
       padding: 10px 18px;
       border-radius: 999px;
@@ -305,7 +303,6 @@
       gap: 8px;
       margin: 0 auto;
       cursor: pointer;
-      z-index: 10;
     }
 
     .hero-note {
@@ -440,30 +437,34 @@
       margin-bottom: 8px;
     }
 
-    /* Companion Cards */
+    /* Companion Video Cards */
     .companion-card {
       flex: 0 0 78%;
       scroll-snap-align: center;
       border-radius: 20px;
       background: #0d1323;
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      padding: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 14px;
       text-align: center;
       cursor: pointer;
     }
     .companion-avatar {
       width: 100%;
-      aspect-ratio: 1;
-      border-radius: 16px;
-      background: linear-gradient(135deg, #1e293b, #0f172a);
+      aspect-ratio: 4/5;
+      border-radius: 14px;
+      background: #050a14;
       margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 3rem;
+      overflow: hidden;
+      position: relative;
     }
-    .companion-name { font-weight: 700; font-size: 1rem; }
-    .companion-vibe { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
+    .companion-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .companion-name { font-weight: 700; font-size: 1.05rem; }
+    .companion-vibe { font-size: 0.82rem; color: var(--text-muted); margin-top: 2px; }
 
     /* Monthly / Yearly Toggle */
     .billing-toggle {
@@ -698,15 +699,18 @@
       Jump straight into real-time voice calls and live lip-synced video avatars right in your phone's browser. No typing required.
     </p>
 
-    <!-- The Hook: Animated Orb & Interactive Audio Visualizer -->
+    <!-- The Hook: Seraphina Live Video Card -->
     <div class="audio-preview-card">
-      <div style="font-size: 0.75rem; color: var(--cyan); font-weight: 700; letter-spacing: 1px; text-transform: uppercase;">
-        Live Audio Preview
+      <video id="hero-video" class="hero-video-bg" autoplay loop muted playsinline>
+        <source src="seraphina.mp4" type="video/mp4" />
+      </video>
+      <div class="hero-video-overlay"></div>
+
+      <div class="hero-card-top" style="font-size: 0.75rem; color: var(--cyan); font-weight: 700; letter-spacing: 1px; text-transform: uppercase;">
+        ● Live Video Preview — Seraphina
       </div>
-      <div class="orb-container">
-        <div class="orb"></div>
-      </div>
-      <div>
+
+      <div class="hero-card-bottom">
         <div class="wave-bars" id="wave-container">
           <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
         </div>
@@ -742,18 +746,32 @@
     <div class="swipe-hint">← Swipe to browse →</div>
     <div class="swipe-container">
       <div class="companion-card" onclick="window.location.href='https://app.talkaura.ai'">
-        <div class="companion-avatar">🧑‍💼</div>
-        <div class="companion-name">Sebastian</div>
+        <div class="companion-avatar">
+          <video class="companion-video" autoplay loop muted playsinline>
+            <source src="cassian.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="companion-name">Cassian</div>
         <div class="companion-vibe">Warm • Thoughtful • Companion</div>
       </div>
+
       <div class="companion-card" onclick="window.location.href='https://app.talkaura.ai'">
-        <div class="companion-avatar">✨</div>
-        <div class="companion-name">Aria</div>
+        <div class="companion-avatar">
+          <video class="companion-video" autoplay loop muted playsinline>
+            <source src="lumi.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="companion-name">Lumi</div>
         <div class="companion-vibe">Anime • Playful • Energetic</div>
       </div>
+
       <div class="companion-card" onclick="window.location.href='https://app.talkaura.ai'">
-        <div class="companion-avatar">🎧</div>
-        <div class="companion-name">Kai</div>
+        <div class="companion-avatar">
+          <video class="companion-video" autoplay loop muted playsinline>
+            <source src="bodie.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="companion-name">Bodie</div>
         <div class="companion-vibe">Chill • Creative • Late Night</div>
       </div>
     </div>
@@ -1014,44 +1032,23 @@
   </div>
 
   <script>
-    let isPlaying = false;
-
     function toggleVoiceSample() {
+      const heroVideo = document.getElementById('hero-video');
       const container = document.getElementById('wave-container');
       const icon = document.getElementById('play-icon');
       const text = document.getElementById('play-text');
 
-      if (!isPlaying) {
-        isPlaying = true;
+      if (heroVideo.muted) {
+        heroVideo.muted = false;
+        heroVideo.play();
         container.classList.add('playing');
-        icon.textContent = '⏹️';
-        text.textContent = 'Playing Voice Demo...';
-
-        if ('speechSynthesis' in window) {
-          window.speechSynthesis.cancel();
-          const utterance = new SpeechSynthesisUtterance("Hey, I'm Sebastian. I'm your AI companion. I'm right here whenever you want to talk, vent, or just chat about your day. No typing needed.");
-          utterance.rate = 1.05;
-          utterance.pitch = 0.95;
-          utterance.onend = () => stopVoice();
-          window.speechSynthesis.speak(utterance);
-        } else {
-          setTimeout(stopVoice, 4000);
-        }
+        icon.textContent = '🔇';
+        text.textContent = 'Mute Voice';
       } else {
-        stopVoice();
-      }
-    }
-
-    function stopVoice() {
-      isPlaying = false;
-      const container = document.getElementById('wave-container');
-      const icon = document.getElementById('play-icon');
-      const text = document.getElementById('play-text');
-      container.classList.remove('playing');
-      icon.textContent = '🔊';
-      text.textContent = 'Tap to Hear Voice';
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
+        heroVideo.muted = true;
+        container.classList.remove('playing');
+        icon.textContent = '🔊';
+        text.textContent = 'Tap to Hear Voice';
       }
     }
 
