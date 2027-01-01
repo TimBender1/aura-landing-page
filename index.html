@@ -65,38 +65,37 @@
       z-index: 0;
     }
 
-    /* Sticky Navigation with Taller Top-Left Logo Reveal */
+    /* Sticky Navigation */
     nav {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 8px 16px;
+      padding: 6px 16px;
       position: sticky;
       top: 0;
-      background: rgba(3, 6, 13, 0.88);
-      backdrop-filter: blur(16px);
+      background: rgba(3, 6, 13, 0.94);
       border-bottom: 1px solid rgba(255, 255, 255, 0.04);
       z-index: 100;
     }
 
-    /* Taller & Wider Logo Reveal Container so bottom text is fully visible */
-  /* Bigger Logo & Readable Text on Phone */
+    /* Transparent, Bigger, Tightly Cropped Logo Reveal */
     .logo-reveal-link {
       display: block;
       position: relative;
-      width: 205px;
-      height: 155px;
+      width: 175px;
+      height: 148px;
       overflow: hidden;
       flex-shrink: 0;
+      mix-blend-mode: screen; /* Applied to outer box so Chrome Android makes black transparent */
     }
 
     .logo-reveal-video {
       position: absolute;
-      top: -6px;
-      left: -6px;
-      width: 410px;
+      top: -8px;
+      left: -10px;
+      width: 520px;
       height: auto;
-      mix-blend-mode: screen; /* Makes the black video background transparent */
+      filter: contrast(1.15) brightness(1.05); /* Crushes dark gray edges to pure black so they vanish */
       pointer-events: none;
     }
 
