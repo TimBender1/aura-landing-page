@@ -255,13 +255,10 @@
       align-items: center;
     }
 
-    /* Featured Cyan Glow on Seraphina's Card */
     .hero-companion-card {
       width: 100%;
       max-width: 340px;
       margin: 0 auto;
-      border: 1px solid rgba(6, 182, 212, 0.45) !important;
-      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55), 0 0 28px rgba(6, 182, 212, 0.22);
     }
 
     .hero-badge {
@@ -657,7 +654,7 @@
       gap: 16px;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
-      padding: 12px 4px 20px;
+      padding: 18px 8px 28px;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
     }
@@ -670,13 +667,14 @@
       margin-bottom: 8px;
     }
 
-    /* Companion Video Cards — Full 9:16 Portrait Height */
+    /* Companion Video Cards — Glowing Blue Border on All 4 */
     .companion-card {
       flex: 0 0 78%;
       scroll-snap-align: center;
       border-radius: 20px;
       background: #0d1323;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(6, 182, 212, 0.45);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55), 0 0 28px rgba(6, 182, 212, 0.22);
       padding: 14px;
       text-align: center;
       cursor: pointer;
@@ -987,7 +985,7 @@
       }
 
       .bento-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; }
-      .swipe-container { overflow-x: visible; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+      .swipe-container { overflow-x: visible; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding: 12px 4px 20px; }
       .pricing-card, .companion-card, .review-card { flex: unset; }
       .topups-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
       .topup-mini-card { margin-bottom: 0; flex-direction: column; text-align: center; gap: 12px; }
@@ -1038,7 +1036,7 @@
         </div>
       </div>
 
-      <!-- Right Column: Seraphina Companion Card (Featured Cyan Glow) -->
+      <!-- Right Column: Seraphina Companion Card (Glowing Cyan Border) -->
       <div class="hero-media">
         <div class="companion-card hero-companion-card" onclick="toggleVideoAudio(this)">
           <div class="companion-avatar">
