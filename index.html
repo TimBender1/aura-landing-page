@@ -371,6 +371,163 @@
       margin-top: 12px;
     }
 
+    /* All-in-One Customization & Roster Banner */
+    .roster-banner {
+      position: relative;
+      margin-top: 24px;
+      padding: 26px 20px;
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 18% 0%, rgba(6, 182, 212, 0.16) 0%, transparent 55%),
+        radial-gradient(circle at 85% 100%, rgba(139, 92, 246, 0.16) 0%, transparent 55%),
+        rgba(10, 16, 30, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-top: 2px solid var(--cyan);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45), 0 -4px 24px -6px var(--cyan-glow);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      text-align: center;
+    }
+
+    .roster-banner-main {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .roster-avatar-stack {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .roster-avatar-circle {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid var(--cyan);
+      background: #050a14;
+      margin-left: -12px;
+      box-shadow: 0 0 14px rgba(6, 182, 212, 0.35);
+      flex-shrink: 0;
+    }
+
+    .roster-avatar-circle:first-child {
+      margin-left: 0;
+    }
+
+    .roster-avatar-circle.ring-purple {
+      border-color: var(--purple);
+      box-shadow: 0 0 14px rgba(139, 92, 246, 0.35);
+    }
+
+    .roster-avatar-circle.ring-magenta {
+      border-color: var(--magenta);
+      box-shadow: 0 0 14px rgba(236, 72, 153, 0.35);
+    }
+
+    .roster-avatar-circle.ring-emerald {
+      border-color: var(--emerald);
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.35);
+    }
+
+    .roster-avatar-circle video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+      pointer-events: none;
+    }
+
+    .roster-avatar-plus {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      margin-left: -12px;
+      background: var(--grad-purple-magenta);
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 18px rgba(236, 72, 153, 0.45);
+      flex-shrink: 0;
+    }
+
+    .roster-kicker {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #67e8f9;
+      margin-bottom: 4px;
+    }
+
+    .roster-title {
+      font-size: 1.45rem;
+      font-weight: 900;
+      line-height: 1.2;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .roster-sub {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      max-width: 620px;
+      margin: 0 auto 6px;
+    }
+
+    .roster-categories {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .roster-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .roster-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #e2e8f0;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .roster-cta-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .roster-cta-wrap .btn {
+      max-width: 280px;
+    }
+
+    .roster-cta-note {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
     /* Bento Grid (Subtle Neon Top Edge Glows) */
     .bento-grid {
       display: grid;
@@ -775,6 +932,38 @@
         display: inline-flex;
       }
 
+      .roster-banner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        text-align: left;
+        padding: 28px 30px;
+        gap: 28px;
+      }
+
+      .roster-banner-main {
+        align-items: flex-start;
+        flex: 1;
+      }
+
+      .roster-avatar-stack {
+        justify-content: flex-start;
+      }
+
+      .roster-sub {
+        margin: 0 0 6px;
+      }
+
+      .roster-pills {
+        justify-content: flex-start;
+      }
+
+      .roster-cta-wrap {
+        width: auto;
+        min-width: 230px;
+        flex-shrink: 0;
+      }
+
       .bento-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; }
       .swipe-container { overflow-x: visible; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
       .pricing-card, .companion-card, .review-card { flex: unset; }
@@ -902,6 +1091,51 @@
         <div class="companion-name">Bodie</div>
         <div class="companion-vibe">Chill • Creative • Late Night</div>
         <a href="https://app.talkaura.ai/?companion=bodie" class="btn btn-outline" style="min-height: 40px; margin-top: 12px; font-size: 0.85rem;" onclick="event.stopPropagation()">Talk to Bodie</a>
+      </div>
+    </div>
+
+    <!-- All-in-One Hyper-Personalization & Roster Banner -->
+    <div class="roster-banner">
+      <div class="roster-banner-main">
+        <div class="roster-avatar-stack">
+          <div class="roster-avatar-circle">
+            <video src="seraphina3.mp4#t=0.5" muted playsinline preload="metadata"></video>
+          </div>
+          <div class="roster-avatar-circle ring-purple">
+            <video src="cassian3.mp4#t=0.5" muted playsinline preload="metadata"></video>
+          </div>
+          <div class="roster-avatar-circle ring-magenta">
+            <video src="lumi1.mp4#t=0.5" muted playsinline preload="metadata"></video>
+          </div>
+          <div class="roster-avatar-circle ring-emerald">
+            <video src="bodie1.mp4#t=0.5" muted playsinline preload="metadata"></video>
+          </div>
+          <div class="roster-avatar-plus">+110</div>
+        </div>
+
+        <div>
+          <div class="roster-kicker">Your Look • Their Closet • Your Rules</div>
+          <h3 class="roster-title">110+ Avatars. 100% Yours to Customize.</h3>
+          <p class="roster-sub">
+            Design every detail—build their closet, swap outfits mid-call, and customize eyes, hair, voice, backstory, and memories in seconds.
+          </p>
+          <div class="roster-categories">Human • Anime • 3D Cartoon • Fantasy &amp; Creatures</div>
+        </div>
+
+        <div class="roster-pills">
+          <span class="roster-pill">👗 Custom Closet &amp; Outfits</span>
+          <span class="roster-pill">👀 Eyes, Hair &amp; Look</span>
+          <span class="roster-pill">🧠 Backstory &amp; Personality</span>
+          <span class="roster-pill">🎙️ 65+ Voices</span>
+          <span class="roster-pill">💾 Key Memories &amp; Persona</span>
+          <span class="roster-pill">📸 AI Selfies</span>
+          <span class="roster-pill">👥 Group Rooms</span>
+        </div>
+      </div>
+
+      <div class="roster-cta-wrap">
+        <a href="https://app.talkaura.ai" class="btn btn-cyan">Create Yours Free →</a>
+        <div class="roster-cta-note">5-min free trial • No card needed</div>
       </div>
     </div>
   </section>
