@@ -230,6 +230,12 @@
       align-items: center;
     }
 
+    .hero-companion-card {
+      width: 100%;
+      max-width: 340px;
+      margin: 0 auto;
+    }
+
     .hero-badge {
       display: inline-flex;
       align-items: center;
@@ -260,46 +266,6 @@
       color: var(--text-muted);
       max-width: 520px;
       margin: 0 auto 24px;
-    }
-
-    .video-preview-label {
-      font-size: 0.75rem;
-      color: var(--cyan);
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      margin-bottom: 10px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    /* Hero Seraphina Video Card — Full 9:16 Portrait Height */
-    .audio-preview-card {
-      position: relative;
-      width: 100%;
-      max-width: 320px;
-      margin: 0 auto;
-      aspect-ratio: 9 / 16;
-      border-radius: 24px;
-      background: #050a14;
-      border: 1px solid rgba(6, 182, 212, 0.35);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 18px;
-      cursor: pointer;
-      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6), 0 0 24px rgba(6, 182, 212, 0.15);
-    }
-
-    .hero-video-bg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      z-index: 1;
     }
 
     .hero-video-overlay {
@@ -474,7 +440,7 @@
       margin-bottom: 8px;
     }
 
-    /* Companion Video Cards — Full 9:16 Portrait Height Matching Seraphina */
+    /* Companion Video Cards — Full 9:16 Portrait Height */
     .companion-card {
       flex: 0 0 78%;
       scroll-snap-align: center;
@@ -732,7 +698,7 @@
         font-size: 1.12rem;
       }
 
-      .hero .btn {
+      .hero .btn-cyan {
         max-width: 300px;
       }
 
@@ -777,19 +743,22 @@
         <div class="hero-note">No App Store download • No Credit Card • Works instantly on iOS & Android</div>
       </div>
 
-      <!-- Right Column: Seraphina Live Video Card + Talk to Seraphina Button -->
+      <!-- Right Column: Seraphina Companion Card (Matches Cassian/Lumi/Bodie Style) -->
       <div class="hero-media">
-        <div class="video-preview-label">● Live Video Preview — Seraphina</div>
-        <div class="audio-preview-card" onclick="toggleVideoAudio(this)">
-          <video id="hero-video" class="hero-video-bg" src="seraphina3.mp4" autoplay loop muted playsinline></video>
-          <div class="hero-video-overlay"></div>
-          <div class="video-btn-wrap">
-            <button class="voice-play-btn" type="button">
-              <span class="play-icon">🔊</span> <span class="play-text">Tap to Hear Voice</span>
-            </button>
+        <div class="companion-card hero-companion-card" onclick="toggleVideoAudio(this)">
+          <div class="companion-avatar">
+            <video id="hero-video" class="companion-video" src="seraphina3.mp4" autoplay loop muted playsinline></video>
+            <div class="hero-video-overlay"></div>
+            <div class="video-btn-wrap">
+              <button class="voice-play-btn" type="button">
+                <span class="play-icon">🔊</span> <span class="play-text">Tap to Hear Voice</span>
+              </button>
+            </div>
           </div>
+          <div class="companion-name">Seraphina</div>
+          <div class="companion-vibe">Warm • Confident • Companion</div>
+          <a href="https://app.talkaura.ai/?companion=seraphina" class="btn btn-outline" style="min-height: 40px; margin-top: 12px; font-size: 0.85rem;" onclick="event.stopPropagation()">Talk to Seraphina</a>
         </div>
-        <a href="https://app.talkaura.ai/?companion=seraphina" class="btn btn-outline" style="min-height: 40px; max-width: 320px; margin-top: 12px; font-size: 0.85rem;">Talk to Seraphina</a>
       </div>
     </div>
   </section>
@@ -1161,7 +1130,7 @@
   <script>
     function toggleVideoAudio(card) {
       const video = card.querySelector('video');
-      const allCards = document.querySelectorAll('.audio-preview-card, .companion-card');
+      const allCards = document.querySelectorAll('.companion-card');
 
       // Mute all other videos and reset their buttons
       allCards.forEach(c => {
